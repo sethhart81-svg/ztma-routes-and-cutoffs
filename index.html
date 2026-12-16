@@ -94,6 +94,7 @@ th {
     border-left: 5px solid #7ea3cc;
     padding: 12px 15px;
     margin-bottom: 15px;
+    line-height: 1.6;
 }
 
 /* EXPANDABLE QUESTIONS */
@@ -113,9 +114,31 @@ summary {
     border-radius: 6px;
 }
 
-summary:hover {
-    background: #e6f2ff;
+/* QUESTIONS WITH REPORTED EXCEPTIONS */
+
+details.has-exception {
+    border: 2px solid #e5a33d;
 }
+
+details.has-exception summary {
+    background: #fff0d6;
+    color: #7a4400;
+}
+
+/* EXCEPTION LABEL */
+
+.exception-label {
+    display: inline-block;
+    background: #e5a33d;
+    color: #222;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin-left: 10px;
+}
+
+/* EXPANDED QUESTIONS */
 
 details[open] summary {
     border-bottom: 1px solid #ccc;
@@ -176,6 +199,13 @@ details[open] summary {
 
     summary {
         font-size: 14px;
+    }
+
+    .exception-label {
+        display: block;
+        width: fit-content;
+        margin-left: 0;
+        margin-top: 8px;
     }
 }
 
@@ -269,12 +299,18 @@ html {
 
 <div class="shipping-exceptions-intro">
 
-    The following shipping exceptions and special requirements
-    apply to shipments originating from ZTMA.
+    Select a question below to view shipping details
+    specific to ZTMA.
 
-    <br><br>
+    <p>
+    <strong>
+    Highlighted orange questions indicate reported shipping
+    exceptions or special requirements.
+    </strong>
 
-    Select a question below for additional details.
+    Questions without highlighting have no additional
+    exceptions reported.
+    </p>
 
 </div>
 
@@ -339,19 +375,27 @@ html {
 </details>
 
 
-<!-- QUESTION 5 -->
+<!-- QUESTION 5: EXCEPTION REPORTED -->
 
-<details>
+<details class="has-exception">
 
     <summary>
+
         Are there restrictions on wire, conduit, strut, pipe, or oversized material?
+
+        <span class="exception-label">
+            Exception Reported
+        </span>
+
     </summary>
 
     <div class="exception-answer">
 
         <div class="restriction-box">
 
-            <strong>Oversized Pipe &amp; Conduit Shipping Restriction</strong>
+            <strong>
+                Oversized Pipe &amp; Conduit Shipping Restriction
+            </strong>
 
             <br><br>
 
