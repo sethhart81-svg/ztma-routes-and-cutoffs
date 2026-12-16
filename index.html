@@ -1,58 +1,232 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <title>ZTMA Routes and Schedules</title>
-  <style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ZTMA Routes and Schedules</title>
+
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    color: #222;
+}
+
+h1 {
+    text-align: center;
+}
+
+h2 {
+    margin-top: 35px;
+    border-bottom: 2px solid #7ea3cc;
+    padding-bottom: 6px;
+}
+
+/* ROUTE TABLE */
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+th, td {
+    border: 1px solid #000;
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: #7ea3cc;
+}
+
+/* EASTERN TIME CLOCK */
+
+#et-clock {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    background: #e6f2ff;
+    border: 2px solid #7ea3cc;
+    padding: 10px;
+    border-radius: 8px 8px 0 0;
+}
+
+/* IMPORTANT SHIPPING NOTICE */
+
+.shipping-notice {
+    text-align: center;
+    background: #fff4df;
+    border: 2px solid #e5a33d;
+    border-top: none;
+    padding: 12px;
+    border-radius: 0 0 8px 8px;
+    margin-bottom: 25px;
+    font-size: 16px;
+}
+
+.shipping-notice strong {
+    color: #9a5600;
+}
+
+.shipping-notice a {
+    color: #005ea8;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.shipping-notice a:hover {
+    text-decoration: underline;
+}
+
+/* SHIPPING EXCEPTIONS */
+
+.shipping-exceptions {
+    margin-top: 35px;
+    margin-bottom: 35px;
+}
+
+.shipping-exceptions-intro {
+    background: #e6f2ff;
+    border-left: 5px solid #7ea3cc;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+}
+
+/* EXPANDABLE QUESTIONS */
+
+details {
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    background: #fff;
+}
+
+summary {
+    cursor: pointer;
+    padding: 14px 16px;
+    font-weight: bold;
+    background: #f2f5f8;
+    border-radius: 6px;
+}
+
+summary:hover {
+    background: #e6f2ff;
+}
+
+details[open] summary {
+    border-bottom: 1px solid #ccc;
+    border-radius: 6px 6px 0 0;
+}
+
+.exception-answer {
+    padding: 14px 18px;
+    line-height: 1.5;
+}
+
+/* SPECIAL SHIPPING WARNING */
+
+.restriction-box {
+    background: #fff4df;
+    border-left: 5px solid #e5a33d;
+    padding: 12px 15px;
+    border-radius: 4px;
+}
+
+/* WIRE CUTTING */
+
+.wire-cutting {
+    margin-top: 35px;
+}
+
+.wire-cutting p {
+    line-height: 1.5;
+}
+
+/* MOBILE FORMATTING */
+
+@media (max-width: 700px) {
+
     body {
-      font-family: Arial, sans-serif;
-      padding: 20px;
+        padding: 10px;
     }
+
     h1 {
-      text-align: center;
+        font-size: 24px;
     }
+
+    #et-clock {
+        font-size: 19px;
+    }
+
     table {
-      border-collapse: collapse;
-      width: 100%;
-      margin-bottom: 30px;
+        font-size: 13px;
     }
+
     th, td {
-      border: 1px solid #000;
-      padding: 8px;
-      text-align: left;
+        padding: 6px;
     }
-    th {
-      background-color: #7ea3cc;
+
+    .shipping-notice {
+        font-size: 14px;
     }
-  </style>
+
+    summary {
+        font-size: 14px;
+    }
+}
+
+/* SMOOTH SCROLLING */
+
+html {
+    scroll-behavior: smooth;
+}
+
+</style>
 </head>
+
 <body>
 
 <h1>ZTMA ROUTES AND SCHEDULES</h1>
 
-<div id="et-clock" style="
-    text-align:center;
-    font-size:24px;
-    font-weight:bold;
-    background:#e6f2ff;
-    border:2px solid #7ea3cc;
-    padding:10px;
-    border-radius:8px;
-    margin-bottom:20px;">
+<!-- CURRENT EASTERN TIME -->
+
+<div id="et-clock"></div>
+
+
+<!-- IMPORTANT SHIPPING INFORMATION NOTICE -->
+
+<div class="shipping-notice">
+
+    <strong>⚠ Important Shipping Information</strong>
+    <br>
+
+    Scroll down for
+    <a href="#shipping-exceptions">Shipping Exceptions</a>
+    and
+    <a href="#wire-cutting">Wire Cut Details</a>
+    specific to ZTMA.
+
 </div>
 
+
+<!-- ROUTES AND CUTOFF SCHEDULE -->
+
 <table>
-  <tr>
+
+<tr>
     <th>Route</th>
     <th>Description</th>
     <th>Cutoff Times</th>
-  </tr>
+</tr>
 
-  <tr><td>1C</td><td>GENERIC AIR FREIGHT COLLECT</td><td>3:00 PM ET¹</td></tr>
+<tr><td>1C</td><td>GENERIC AIR FREIGHT COLLECT</td><td>3:00 PM ET¹</td></tr>
 <tr><td>1F</td><td>FEDERAL EXPRESS CO (AIR ONLY)</td><td>3:00 PM ET¹</td></tr>
 <tr><td>1G</td><td>GENERIC AIR</td><td>3:00 PM ET¹</td></tr>
 <tr><td>1H</td><td>EMERGENCY SHIPMENT</td><td>5:30 PM ET</td></tr>
-
 <tr><td>2C</td><td>MOTOR FREIGHT COLLECT</td><td>4:00 PM ET²</td></tr>
 <tr><td>2D</td><td>CROSS DOCK DEDICATED</td><td>3:00 PM ET</td></tr>
 <tr><td>2DW</td><td>CROSS DOCK DEDICATED WILL CALL</td><td>3:00 PM ET</td></tr>
@@ -60,10 +234,8 @@
 <tr><td>2T</td><td>STOCK TRANSFERS</td><td>6:00 PM ET</td></tr>
 <tr><td>2X</td><td>CROSS DOCK</td><td>3:00 PM ET</td></tr>
 <tr><td>2XW</td><td>CROSS DOCK LTL FOR WILL CALL</td><td>4:00 PM ET²</td></tr>
-
 <tr><td>3C</td><td>FEDERAL EXPRESS COL GROUND</td><td>3:00 PM ET</td></tr>
 <tr><td>3E</td><td>EXPORT/FREIGHT FORWARDER</td><td>3:00 PM ET</td></tr>
-
 <tr><td>4A</td><td>UPS - EARLY AM</td><td>5:30 PM ET</td></tr>
 <tr><td>4B</td><td>UPS - BLUE</td><td>5:30 PM ET</td></tr>
 <tr><td>4C</td><td>UPS - COLLECT</td><td>5:30 PM ET</td></tr>
@@ -73,43 +245,206 @@
 <tr><td>4R</td><td>UPS - RED</td><td>5:30 PM ET</td></tr>
 <tr><td>4S</td><td>UPS - SATURDAY</td><td>5:30 PM ET</td></tr>
 <tr><td>4XW</td><td>CROSS DOCK WILL CALL UPS</td><td>5:30 PM ET</td></tr>
-
 <tr><td>5M</td><td>STANDARD MAIL</td><td>N/A</td></tr>
 <tr><td>5P</td><td>PRIORITY MAIL</td><td>N/A</td></tr>
-
 <tr><td>6A</td><td>GRAYBAR TRUCK AM</td><td>6:00 PM ET</td></tr>
 <tr><td>6P</td><td>GRAYBAR TRUCK PM</td><td>6:00 PM ET</td></tr>
 <tr><td>6X</td><td>GRAYBAR TRUCK ANYTIME</td><td>6:00 PM ET</td></tr>
-
 <tr><td>7W</td><td>INTERNAL OFFICE ADJUSTMENTS</td><td>5:00 PM ET</td></tr>
-
 <tr><td>8C</td><td>GRAYBAR COUNTER</td><td>N/A</td></tr>
 <tr><td>8X</td><td>CROSS DOCK WILL CALL</td><td>5:30 PM ET</td></tr>
 <tr><td>8Z</td><td>WILLCALL-Service Center/SVC CTR</td><td>5:30 PM ET</td></tr>
-
 <tr><td>9S</td><td>SPEEDEE</td><td>N/A</td></tr>
 <tr><td>9X</td><td>LOCAL EXP SERVICE</td><td>5:00 PM ET</td></tr>
-
 <tr><td>R9</td><td>GRAYBAR TRUCK PICKUP</td><td>4:00 PM ET</td></tr>
 
 </table>
 
+
+<!-- SHIPPING EXCEPTIONS -->
+
+<section id="shipping-exceptions" class="shipping-exceptions">
+
+<h2>Shipping Exceptions &amp; Special Requirements</h2>
+
+<div class="shipping-exceptions-intro">
+
+    The following shipping exceptions and special requirements
+    apply to shipments originating from ZTMA.
+
+    <br><br>
+
+    Select a question below for additional details.
+
+</div>
+
+
+<!-- QUESTION 1 -->
+
+<details>
+
+    <summary>
+        Are there certain product types that cannot ship to a specific branch?
+    </summary>
+
+    <div class="exception-answer">
+        No restrictions or exceptions.
+    </div>
+
+</details>
+
+
+<!-- QUESTION 2 -->
+
+<details>
+
+    <summary>
+        Are there different cutoff times for certain branches?
+    </summary>
+
+    <div class="exception-answer">
+        No restrictions or exceptions.
+    </div>
+
+</details>
+
+
+<!-- QUESTION 3 -->
+
+<details>
+
+    <summary>
+        Are there days or routes with special limitations?
+    </summary>
+
+    <div class="exception-answer">
+        No restrictions or exceptions.
+    </div>
+
+</details>
+
+
+<!-- QUESTION 4 -->
+
+<details>
+
+    <summary>
+        Are there any delivery frequency exceptions?
+    </summary>
+
+    <div class="exception-answer">
+        No restrictions or exceptions.
+    </div>
+
+</details>
+
+
+<!-- QUESTION 5 -->
+
+<details>
+
+    <summary>
+        Are there restrictions on wire, conduit, strut, pipe, or oversized material?
+    </summary>
+
+    <div class="exception-answer">
+
+        <div class="restriction-box">
+
+            <strong>Oversized Pipe &amp; Conduit Shipping Restriction</strong>
+
+            <br><br>
+
+            If pipe or conduit cannot be accommodated on
+            the cross-dock trucks, the material will be
+            shipped directly to the receiving branch via courier.
+
+            <br><br>
+
+            <strong>
+                Courier shipping expenses will be charged
+                to the receiving branch.
+            </strong>
+
+        </div>
+
+    </div>
+
+</details>
+
+
+<!-- QUESTION 6 -->
+
+<details>
+
+    <summary>
+        Are there any other branch-specific shipping requirements
+        employees should be aware of?
+    </summary>
+
+    <div class="exception-answer">
+        No restrictions or exceptions.
+    </div>
+
+</details>
+
+</section>
+
+
+<!-- WIRE CUTTING SERVICE -->
+
+<section id="wire-cutting" class="wire-cutting">
+
 <h2>Wire Cutting Service</h2>
 
-<p>10 cuts or less received by 5:00 pm ET, Same Day Shipping (Exception to the cut-off time is for the local market service)</p>
+<p>
+<strong>10 cuts or less received by 5:00 PM ET:</strong>
+Same Day Shipping
+(Exception to the cutoff time is for the local market service.)
+</p>
 
-<p>*11-20 cuts, please call to check availability (Exception to the cut-off time is for local market service)</p>
+<p>
+<strong>*11-20 cuts:</strong>
+Please call to check availability
+(Exception to the cutoff time is for local market service.)
+</p>
 
-<p>**All other cuts 2-Day Shipping</p>
+<p>
+<strong>**All other cuts:</strong>
+2-Day Shipping
+</p>
 
-<p>*Same Day Shipping may be possible, please call the Service Center location for orders needed next day. The Service Center will make every effort to meet our customer's requirements.</p>
+<p>
+*Same Day Shipping may be possible. Please call the Service Center
+location for orders needed next day. The Service Center will make
+every effort to meet our customer's requirements.
+</p>
 
-<p>**Next Day Shipping may be possible for more cuts depending on overall volume of the wire cutting department. If Next Day delivery is required, please call the Service Center location. Our intention is to accommodate our customer's needs whenever possible.</p>
+<p>
+**Next Day Shipping may be possible for additional cuts depending
+on the overall volume of the wire cutting department. If Next Day
+delivery is required, please call the Service Center location.
+Our intention is to accommodate our customer's needs whenever possible.
+</p>
 
-<p>¹Subject to Carrier availability</p>
-<p>²Exception is local New England area LTL service area; cut-off time is 1730 ET.</p>
+<p>
+<strong>¹</strong> Subject to carrier availability.
+</p>
+
+<p>
+<strong>²</strong> Exception is the local New England area LTL service area;
+cutoff time is <strong>5:30 PM ET.</strong>
+</p>
+
+</section>
+
+
+<!-- EASTERN TIME CLOCK SCRIPT -->
+
 <script>
+
 function updateETTime() {
+
     const now = new Date();
 
     const etTime = now.toLocaleString("en-US", {
@@ -124,12 +459,15 @@ function updateETTime() {
         hour12: true
     });
 
-    document.getElementById("et-clock").innerHTML =
+    document.getElementById("et-clock").textContent =
         "Current Eastern Time: " + etTime + " ET";
 }
 
 updateETTime();
+
 setInterval(updateETTime, 1000);
+
 </script>
+
 </body>
 </html>
